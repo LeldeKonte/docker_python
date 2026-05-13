@@ -1,0 +1,15 @@
+services:
+  gemini_app:
+    build: .
+    container_name: gemini_container
+
+    env_file:
+      - .env
+
+    volumes:
+      - ./logs:/logs
+
+    stdin_open: true
+    tty: true
+
+    command: python main.py
